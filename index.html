@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <base target="_top">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+
+    .popup {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 22px;
+      background: white;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    .subtitle {
+      margin-bottom: 24px;
+      color: #666;
+    }
+
+    #iban {
+      padding: 16px 10px;
+      border-radius: 12px;
+      background: #f3f3f3;
+      font-size: 17px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #111;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #conferma {
+      min-height: 22px;
+      margin-top: 14px;
+      color: #198754;
+      font-weight: bold;
+    }
+
+    .details {
+      margin-top: 18px;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="popup">
+    <h1>Dati per il pagamento</h1>
+
+    <div class="subtitle">
+      Tocca il pulsante per copiare l’IBAN
+    </div>
+
+    <div id="iban">IT96M0357601601010009347873</div>
+
+    <button onclick="copiaIban()">
+      Copia IBAN
+    </button>
+
+    <div id="conferma"></div>
+
+    <div class="details">
+      <strong>Intestatario:</strong> TITO DE BIASI<br>
+      <strong>Causale:</strong> Inserisci nome e cognome
+    </div>
+  </div>
+
+  <script>
+    function copiaIban() {
+      const elemento = document.getElementById('iban');
+      const iban = elemento.textContent.replace(/\s/g, '');
+
+      navigator.clipboard.writeText(iban)
+        .then(function () {
+          document.getElementById('conferma').textContent =
+            '✓ IBAN copiato';
+        })
+        .catch(function () {
+          const area = document.createElement('textarea');
+          area.value = iban;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+
+          document.getElementById('conferma').textContent =
+            '✓ IBAN copiato';
+        });
+    }
+  </script>
+</body>
+</html>
